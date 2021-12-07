@@ -34,12 +34,16 @@ This Python package contains the code behind the creation of BackProjection data
             scratch: work directory (cleaned up after each run)
             video: output videos and video screen shots
 
- ### TESTING:
+ ### TESTING (Back Projections for Mw 7.8 Alaska Peninsula, 2020-07-22 06:12:44):
 
 Run the src/src/back_projection_r2.py with "-h" option (assuming you have properly configured your Python
     installation) and it will print a USAGE messages.
 
-Run the first example (the **low-resolution** example). This will take the code through all the steps. Check the 
+Run the first example (the **low-resolution** example, _**-f 5**_):
+
+back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l -f 5
+
+This will take the code through all the steps. Check the 
 [image](http://ds.iris.edu/files/products/backprojection/github/lowres/image/), 
 and [video](http://ds.iris.edu/files/products/backprojection/github/lowres/video/) directories and data directories for the outputs.
 
