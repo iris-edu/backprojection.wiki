@@ -91,10 +91,10 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
 
 ## EXAMPLES:
 
-      **Back Projections for the [Mw 7.8 Alaska Peninsula, 2020-07-22 06:12:44](http://service.iris.washington.edu/fdsnws/event/1/query?starttime=2020-07-22T00:00:00&endtime=2020-07-23T00:00:00&minmag=7&orderby=time&format=text&nodata=404) event**:
-      
-      
-      
+**Back Projections for the [Mw 7.8 Alaska Peninsula, 2020-07-22 06:12:44](http://service.iris.washington.edu/fdsnws/event/1/query?starttime=2020-07-22T00:00:00&endtime=2020-07-23T00:00:00&minmag=7&orderby=time&format=text&nodata=404) event**:
+
+  ### low-resolution
+
       -m 7.8 (magnitude)
       -y 55.03 (latitude)
       -x -158.522 (longitude)
@@ -104,18 +104,18 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
       -l send log messages to the terminal
       -f 5 use a factor of five for grid reduction (faster computation and lower resolution plots)
 
-      back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l -f 5
+`back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l -f 5`
 
-      Check the [image](http://ds.iris.edu/files/products/backprojection/github/lowres/image/), and [video] (http://ds.iris.edu/files/products/backprojection/github/lowres/video/) directories for the output summary image, and videos, respectively.
+Check the [image](http://ds.iris.edu/files/products/backprojection/github/lowres/image/), and [video](http://ds.iris.edu/files/products/backprojection/github/lowres/video/) directories for the outputs.
 
 
 ![](http://ds.iris.edu/files/products/backprojection/github/lowres/image/BP_summary_AU_2020.07.22.06.12.png)
 
-Run the second example (the **high-resolution** example, _**-f 5** removed_):
+  ### high-resolution (no -f 5 parameter)
 
-back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l
+`back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l`
 
-This will take longer to run. Check the 
+This will take longer to run, will produce higher quality plots. Check the 
 [image](http://ds.iris.edu/files/products/backprojection/github/highres/image/), 
 and [video](http://ds.iris.edu/files/products/backprojection/github/highres/video/) directories and data directories for the outputs.
 
