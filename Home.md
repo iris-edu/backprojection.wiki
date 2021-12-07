@@ -51,8 +51,8 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
 
     The code can be configured via its parameter file "back_projection_param.py" or via the command line arguments. 
 
-    Currently parameters are optimized for use with four preconfigured virtual networks:\
-		virtual network		name \
+    Currently parameters are optimized for use with four preconfigured virtual networks:
+		virtual network		name 
 		===============		===========
 		AU			Australia
 		EU			Europe
@@ -79,7 +79,7 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
 				Otherwise, the closest factorable rate will be chosen. 
 	-f --factor		[default: 1] this parameter could be used for testing. The grid spacing is 
 				multiplied by this factor (-f 5 or -f 10 are reasonable choices) 
-				and as a result the resolution is reduced and computation take place faster.
+				and as a result, the resolution is reduced, and computation take place faster.
 				You could use this option to test your parameters before a production run.
 
     Examples:
