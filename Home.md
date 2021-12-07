@@ -41,54 +41,54 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
 
 ## USAGE:
    
-back_projection_r2.py (v.2021.305):
+`back_projection_r2.py (v.2021.305):`
 
 
-This is the Python 3 code behind the IRIS DMC's BackProjection data product (BP):
-http://ds.iris.edu/ds/products/backprojection/
+`This is the Python 3 code behind the IRIS DMC's BackProjection data product (BP):`
+`http://ds.iris.edu/ds/products/backprojection/`
 
-and can producing the individual plots and animations that are part of the PackProjection product:
-http://ds.iris.edu/spud/backprojection
+`and can producing the individual plots and animations that are part of the PackProjection product:`
+`http://ds.iris.edu/spud/backprojection`
 
-The code can be configured via its parameter file "back_projection_param.py" or via the command line arguments. 
+`The code can be configured via its parameter file "back_projection_param.py" or via the command line arguments. `
 
-Currently parameters are optimized for use with four preconfigured virtual networks:
-		virtual network		name
-		===============		===========
-		AU			Australia
-		EU			Europe
-		GSN			GSN Stations
-		NA			North America
+`Currently parameters are optimized for use with four preconfigured virtual networks:`
+		`virtual network		name`
+		`===============		===========`
+		`AU			Australia`
+		`EU			Europe`
+		`GSN			GSN Stations`
+		`NA			North America`
 
- Virtual networks could be modified by changing the "virtual_networks" parameter in the parameter file.
+ `Virtual networks could be modified by changing the "virtual_networks" parameter in the parameter file.`
 
- command line options:
-	-h --help		this message
-	-v --verbose 		[default: False] turns the verbose mode on
-	-a --anim		[default: True] create animations [True/False]
-	-l --logscreen		[default: False] send the log messages to screen
-	-n --vnet		[required] virtual network code (see above) 
-	-m --emag		[required] event magnitude 
-	-s --summary		[default: True] create summary plot [True/False]
-	-t --etime		[required] the event time as "YYYY-MM-DDTHH:MM:SS" 
-	-x --elon		[required] the event longitude 
-	-y --elat		[required] the event latitude 
-	-z --edepth		[required] the event depth (km) 
-	-d --decimate		[default: 1] the desired animations sample rate in seconds
-				The output sample rate will only exactly match the selected
-				decimation rate if the ratio of original to final rate is a whole number
-				Otherwise, the closest factorable rate will be chosen. 
-	-f --factor		[default: 1] this parameter could be used for testing. The grid spacing is 
-				multiplied by this factor (-f 5 or -f 10 are reasonable choices) 
-				and as a result the resolution is reduced and computation take place faster.
-				You could use this option to test your parameters before a production run.
+ `command line options:`
+	`-h --help		this message`
+	`-v --verbose 		[default: False] turns the verbose mode on`
+	`-a --anim		[default: True] create animations [True/False]`
+	`-l --logscreen		[default: False] send the log messages to screen`
+	`-n --vnet		[required] virtual network code (see above) `
+	`-m --emag		[required] event magnitude `
+	`-s --summary		[default: True] create summary plot [True/False]`
+	`-t --etime		[required] the event time as "YYYY-MM-DDTHH:MM:SS" `
+	`-x --elon		[required] the event longitude `
+	`-y --elat		[required] the event latitude `
+	`-z --edepth		[required] the event depth (km) `
+	`-d --decimate		[default: 1] the desired animations sample rate in seconds`
+				`The output sample rate will only exactly match the selected`
+				`decimation rate if the ratio of original to final rate is a whole number`
+				`Otherwise, the closest factorable rate will be chosen. `
+	`-f --factor		[default: 1] this parameter could be used for testing. The grid spacing is `
+				`multiplied by this factor (-f 5 or -f 10 are reasonable choices) `
+				`and as a result the resolution is reduced and computation take place faster.`
+				`You could use this option to test your parameters before a production run.`
 
-Examples:
-	lower resolution (faster, good for tuning parameters):
-		python src/back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l -f 5
+`Examples:`
+	`lower resolution (faster, good for tuning parameters):`
+		`python src/back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l -f 5`
 
-	higher resolution (slower, for final product):
-		python src/back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l
+	`higher resolution (slower, for final product):`
+		`python src/back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l`
 
 
 ## EXAMPLES:
