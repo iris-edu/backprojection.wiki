@@ -91,13 +91,22 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
 
 ## EXAMPLES:
 
-     ### Back Projections for Mw 7.8 Alaska Peninsula, 2020-07-22 06:12:44:
+      **Back Projections for the [Mw 7.8 Alaska Peninsula, 2020-07-22 06:12:44](http://service.iris.washington.edu/fdsnws/event/1/query?starttime=2020-07-22T00:00:00&endtime=2020-07-23T00:00:00&minmag=7&orderby=time&format=text&nodata=404) event**:
+      
+      
+      
+      -m 7.8 (magnitude)
+      -y 55.03 (latitude)
+      -x -158.522 (longitude)
+      -z 28.0 (depth)
+      -n AU (desired virtual network)
+      -t 020-07-22T06:12:44 (event time)
+      -l send log messages to the terminal
+      -f 5 use a factor of five for grid reduction (faster computation and lower resolution plots)
 
       back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l -f 5
 
-      This will take the code through all the steps. Check the 
-      [image](http://ds.iris.edu/files/products/backprojection/github/lowres/image/), 
-      and [video](http://ds.iris.edu/files/products/backprojection/github/lowres/video/) directories and data directories for the outputs.
+      Check the [image](http://ds.iris.edu/files/products/backprojection/github/lowres/image/), and [video] (http://ds.iris.edu/files/products/backprojection/github/lowres/video/) directories for the output summary image, and videos, respectively.
 
 
 ![](http://ds.iris.edu/files/products/backprojection/github/lowres/image/BP_summary_AU_2020.07.22.06.12.png)
