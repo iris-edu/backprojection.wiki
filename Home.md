@@ -41,18 +41,18 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
 
 ## USAGE:
    
-back_projection_r2.py (v.2021.305):
+ back_projection_r2.py (v.2021.305):
 
 
-This is the Python 3 code behind the IRIS DMC's BackProjection data product (BP):
-http://ds.iris.edu/ds/products/backprojection/
+ This is the Python 3 code behind the IRIS DMC's BackProjection data product (BP):
+ http://ds.iris.edu/ds/products/backprojection/
 
-and can producing the individual plots and animations that are part of the PackProjection product:
-http://ds.iris.edu/spud/backprojection
+ and can producing the individual plots and animations that are part of the PackProjection product:
+ http://ds.iris.edu/spud/backprojection
 
-The code can be configured via its parameter file "back_projection_param.py" or via the command line arguments. 
+ The code can be configured via its parameter file "back_projection_param.py" or via the command line arguments. 
 
-Currently parameters are optimized for use with four preconfigured virtual networks:
+ Currently parameters are optimized for use with four preconfigured virtual networks:
 		virtual network		name
 		===============		===========
 		AU			Australia
@@ -60,9 +60,9 @@ Currently parameters are optimized for use with four preconfigured virtual netwo
 		GSN			GSN Stations
 		NA			North America
 
-Virtual networks could be modified by changing the "virtual_networks" parameter in the parameter file.
+ Virtual networks could be modified by changing the "virtual_networks" parameter in the parameter file.
 
-command line options:
+ command line options:
 	-h --help		this message
 	-v --verbose 		[default: False] turns the verbose mode on
 	-a --anim		[default: True] create animations [True/False]
@@ -83,7 +83,7 @@ command line options:
 				and as a result the resolution is reduced and computation take place faster.
 				You could use this option to test your parameters before a production run.
 
-Examples:
+ Examples:
 	lower resolution (faster, good for tuning parameters):
 		python src/back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l -f 5
 
