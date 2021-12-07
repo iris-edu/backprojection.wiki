@@ -43,10 +43,10 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
    
 back_projection_r2.py (v.2021.305):
 
- This is the Python 3 code behind the IRIS DMC's BackProjection data product (BP):
+ This is the Python 3 code behind the IRIS DMC's BackProjection data product (BP): \
  http://ds.iris.edu/ds/products/backprojection/
 
- and can producing the individual plots and animations that are part of the PackProjection product:
+ and can producing the individual plots and animations that are part of the PackProjection product: \
  http://ds.iris.edu/spud/backprojection
 
  The code can be configured via its parameter file "back_projection_param.py" or via the command line arguments. 
