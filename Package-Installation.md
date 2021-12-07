@@ -40,7 +40,8 @@ Run the src/src/back_projection_r2.py with "-h" option (assuming you have proper
     installation) and it will print a USAGE messages.
 
 Run the first example (the low-resolution example). This will take the code through all the steps. Check the 
-[image](http://ds.iris.edu/files/products/backprojection/github/lowres/image/), [video][http://ds.iris.edu/files/products/backprojection/github/lowres/video/] directories and data directories for the outputs.
+[image](http://ds.iris.edu/files/products/backprojection/github/lowres/image/), 
+and [video](http://ds.iris.edu/files/products/backprojection/github/lowres/video/) directories and data directories for the outputs.
 
 
 ![](http://ds.iris.edu/files/products/backprojection/github/lowres/image/BP_summary_AU_2020.07.22.06.12.png)
