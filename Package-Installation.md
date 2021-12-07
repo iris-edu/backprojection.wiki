@@ -50,7 +50,11 @@ and [video](http://ds.iris.edu/files/products/backprojection/github/lowres/video
 
 ![](http://ds.iris.edu/files/products/backprojection/github/lowres/image/BP_summary_AU_2020.07.22.06.12.png)
 
-Run the second example (the **high-resolution** example). This will take longer to run. Check the 
+Run the second example (the **high-resolution** example, _**-f 5** removed_):
+
+back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l
+
+This will take longer to run. Check the 
 [image](http://ds.iris.edu/files/products/backprojection/github/highres/image/), 
 and [video](http://ds.iris.edu/files/products/backprojection/github/highres/video/) directories and data directories for the outputs.
 
