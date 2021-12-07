@@ -91,98 +91,27 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
 
 ## EXAMPLES:
 
-    NOTE: Currently etopo is outputting "Clipping input data" message that we are working on and is not 
-    affecting the output.
+     ### Back Projections for Mw 7.8 Alaska Peninsula, 2020-07-22 06:12:44:
 
-    To make plots for an event of interest, you need to go to the USGS earthquake catalog search page 
-    (https://earthquake.usgs.gov/fdsnws/event/1/)
-    and query for the region of interest and find the ID for that event.
+      back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l -f 5
 
-    Here is a sample URL to search for Alaska events with magnitude 6 and larger starting July 19, 2020 with 
-    the output format as text.
-
-https://earthquake.usgs.gov/fdsnws/event/1/query?lat=54.84&lon=-159.27&minradius=0&maxradius=2.698&starttime=2020-07-19T06:12:44&mindepth=0&maxdepth=136.81&endtime=2020-08-01T06:12:44&format=text&minmagnitude=6&maxmagnitude=10&nodata=404
-
-    We select the main event of M 7.8 on July 22 with event ID us7000asvb in the first column:
-
-    - To create a Seismicity map within 10 days of mainshock (index 1 in the usage above, figure below) run:
-       src/aftershock_fdsn_maps.py -e us7000asvb -p 1 -x 
-          . -e us7000asvb to specify the event ID, 
-          . -p to plot the seismicity map,
-          . -x to select date label for x-axis
-
-       The code should log its actions and at the end provide the path to the created image under the image 
-       directory. If you want the code to log into a file, then set the "log_to_screen" parameter to False in 
-       the parameter file.
-       
-       `[INFO] Done with figure aftershocks_dp: .../image/us7000asvb_aftershocks_dp_magnitude_vs_day.png`
-![](http://ds.iris.edu/files/products/aftershocks/github/image/us7000asvb_aftershocks_dp_magnitude_vs_day.png)
+      This will take the code through all the steps. Check the 
+      [image](http://ds.iris.edu/files/products/backprojection/github/lowres/image/), 
+      and [video](http://ds.iris.edu/files/products/backprojection/github/lowres/video/) directories and data directories for the outputs.
 
 
-    - To create more than one plot, run:
-       src/aftershock_fdsn_maps.py -e us7000asvb -p 1,4 -x
-      This command also plots a location map (index 4, figure below) in addition the the seismicity may 
-      (index 1, figure above). 
+![](http://ds.iris.edu/files/products/backprojection/github/lowres/image/BP_summary_AU_2020.07.22.06.12.png)
 
-      [INFO] Done with figure aftershocks_dp: .../image/us7000asvb_aftershocks_dp_magnitude_vs_day.png
-      [INFO] Done with figure aftershocks_dp: .../image/us7000asvb_aftershocks_dp_magnitude_vs_day.png
+Run the second example (the **high-resolution** example, _**-f 5** removed_):
 
-![](https://ds.iris.edu/files/products/aftershocks/github/image/us7000asvb_aftershocks_dp_location_map.png)
+back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l
 
-    - Omit the -p option and have the script create all the indices listed by "map_list = [1, 2, 3, 4, 5, 6, 7]"
-      in the parameter file:
-       src/aftershock_fdsn_maps.py -e us7000asvb -x
-    
-https://ds.iris.edu/ds/products/aftershocks/
+This will take longer to run. Check the 
+[image](http://ds.iris.edu/files/products/backprojection/github/highres/image/), 
+and [video](http://ds.iris.edu/files/products/backprojection/github/highres/video/) directories and data directories for the outputs.
 
-		
-## SELECTING PARAMETERS:
 
- This package produces event-based plots and animations and therefore you need to start with an event. The main 
-  event could be identified as either a "mainshock" (by providing its ID via _-e_ or _--eid_ option) or as a 
-  "reference event" (by providing its ID via _-r_ or _--refid_ option). Plots for both type of events are 
-  identical except for the  title and some labeling. Use the reference event when you want to use the code to 
-  create seismic activity plots for an area (for example, swarms in an area). 
-  
-  You should obtain the Event ID or the reference ID from the FDSN data center that the code queries. Currently 
-  the package uses USGS event service and therefore, you need to go to the USGS earthquake catalog search page 
-  (https://earthquake.usgs.gov/fdsnws/event/1/) and query for the event of interest and find the ID for that 
-  event (see the EXAMPLES section above).
- 
-All other parameters are optional. However, you may tune some of the parameters via the call arguments:
- - change the number of days before (_-b_ option) the event for which the seismicity should be included. 
- Use "none" if you want to get the historic seismicity
- 
- - change the number of days after (_-a_ option) the event for which the seismicity should be included.
- 
- - use _-m_ to set the minimum magnitude for the events that are included. Currently the minimum magnitude 
- depends on the main or reference event's magnitude. The minimum magnitude and other plot parameters are set 
- by the _set\_map\_parameters_ function in the aftershocks library file.
- 
- - to label plot files with a customized tag, use the _-l_ option. This tag is included in the file names.
- 
- - to plot specific map(s) and/or animation(s), use the _-p_ option and provide index of one or more plots 
- to creates (see the _map\_description_ in the parameter file for a complete list of plot options 
- (also see below). 
- 
- 		    0		Background seismicity within 100 km depth
-		    1		Seismicity  within 10 days of mainshock
-		    2		Aftershock distance along strike (nodal plane) vs day
-		    3		Aftershock distance along strike (nodal plane) vs depth
-		    4		Location of events within 10 days of mainshock
-		    5		heatmap of the seismicity  within 10 days of mainshock
-		    6		Animation of the seismicity  within 10 days of mainshock
-		    7		Animation of the seismicity heatmap within 10 days of mainshock
-
- - omit the _-p_ option and have the script create maps/animations for all indices listed by  
- _map\_list = [1, 2, 3, 4, 5, 6, 7]_ in the parameter file.
- 		    
- - use  _-s_ (_--scale_) option to control the resolution of the map's backgrounds. ETOPO uses the "scale" to 
- reduce map resolution for maps that are zoomed in. The default is selected automatically between 1.2 and 2.6 
- with larger values require more memory. 
- - by default, the day axis of the plots are labeled by the number of days to or from the event origin. 
- Use -x to change the labeling to date.
- - to customize the plot labels, use the _-T_ option and place the plot title inside double quotes
+![](http://ds.iris.edu/files/products/backprojection/github/highres/image/BP_summary_AU_2020.07.22.06.12.png)
 
 
 ## CITATION:
