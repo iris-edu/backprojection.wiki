@@ -41,60 +41,54 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
 
 ## USAGE:
    
-    aftershock_fdsn_maps.py (V.2021.040):
+back_projection_r2.py (v.2021.305):
 
-    This is the Python code behind the IRIS DMC's Aftershocks Data product. It is capable of producing plots and 
-    animations that are part of the IRIS DMC's Aftershocks Data product (http://ds.iris.edu/spud/aftershock).
 
-    The code can be configured via its parameter file "aftershock_maps_param.py" or via the command 
-    line arguments. Currently parameters are optimized for use with the Mercator map projection, NEIC/USGS FDSN 
-    event services and GCMT event catalog. Changes in projection, resolution or data provider may require 
-    parameter tuning and/or code update.
+This is the Python 3 code behind the IRIS DMC's BackProjection data product (BP):
+http://ds.iris.edu/ds/products/backprojection/
 
-    command line options:
-	    -h --help		   this message
-	    -v --verbose	   run in verbose mode
-	    -e --eid [event ID]	   process this USGS event ID as the mainshock
-	    -b --before [integer]  number of days before the event to display 
-	    -a --after [integer]   number of days after the event to display 
-	    -m --minmag [float]	   minimum event magnitude to consider
-	    -l --label [string]	   include this label in the file name
-        -p --plot [1,...]	   plots to create. Use one or more (comma separated) indices from the list of 
-                               possible plots (see the "map_description" variable in the param file). 
+and can producing the individual plots and animations that are part of the PackProjection product:
+http://ds.iris.edu/spud/backprojection
 
-	    	index		description
-		=====		===========
-		0		Background seismicity within 100 km depth
-		1		Seismicity plot within 10 days of the mainshock
-		2		Aftershock distance along the strike (nodal plane) vs day
-		3		Aftershock distance along the strike (nodal plane) vs depth
-		4		Location of events within 10 days of the mainshock
-		5		heatmap of the the seismicity  within 10 days of the mainshock
-		6		Animation of the seismicity  within 10 days of the mainshock
-		7		Animation of the seismicity heatmap within 10 days of the mainshock
+The code can be configured via its parameter file "back_projection_param.py" or via the command line arguments. 
 
-        -r --refid [event ID]       process this FDSN event ID as a reference event
-	    -s --scale [float]          ETOPO uses scale to reduce map resolution for maps that are zoomed in. 
-	                                The default scale is automatically set between 1.2 and 2.6. The larger scale values 
-	                                require more memory
-	    -x --xdate	                if -x is present, the x-axis will have date labels rather than day labels
-        -T --title [double-quoted]	use this plot title instead of the default title
+Currently parameters are optimized for use with four preconfigured virtual networks:
+		virtual network		name
+		===============		===========
+		AU			Australia
+		EU			Europe
+		GSN			GSN Stations
+		NA			North America
 
-    NOTE: either eid or refid should be provided
+Virtual networks could be modified by changing the "virtual_networks" parameter in the parameter file.
 
-    Example:   
-    
-        From: 
+command line options:
+	-h --help		this message
+	-v --verbose 		[default: False] turns the verbose mode on
+	-a --anim		[default: True] create animations [True/False]
+	-l --logscreen		[default: False] send the log messages to screen
+	-n --vnet		[required] virtual network code (see above) 
+	-m --emag		[required] event magnitude 
+	-s --summary		[default: True] create summary plot [True/False]
+	-t --etime		[required] the event time as "YYYY-MM-DDTHH:MM:SS" 
+	-x --elon		[required] the event longitude 
+	-y --elat		[required] the event latitude 
+	-z --edepth		[required] the event depth (km) 
+	-d --decimate		[default: 1] the desired animations sample rate in seconds
+				The output sample rate will only exactly match the selected
+				decimation rate if the ratio of original to final rate is a whole number
+				Otherwise, the closest factorable rate will be chosen. 
+	-f --factor		[default: 1] this parameter could be used for testing. The grid spacing is 
+				multiplied by this factor (-f 5 or -f 10 are reasonable choices) 
+				and as a result the resolution is reduced and computation take place faster.
+				You could use this option to test your parameters before a production run.
 
-https://earthquake.usgs.gov/fdsnws/event/1/query?format=text&starttime=2020-07-22&endtime=2020-07-23&minmag=6.8&nodata=404
+Examples:
+	lower resolution (faster, good for tuning parameters):
+		python src/back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l -f 5
 
-        we obtain the event ID and then run:
-             aftershock_fdsn_maps.py -v -e us7000asvb
-        to create aftershock plots for event us7000asvb
-
-Go to https://ds.iris.edu/ds/products/aftershocks/ for samples
-
-        For additional configuration, please see the parameter file (aftershock_maps_param.py)
+	higher resolution (slower, for final product):
+		python src/back_projection_r2.py -m 7.8 -y 55.030 -x -158.522 -z 28 -n AU -t 2020-07-22T06:12:44 -l
 
 
 ## EXAMPLES:
