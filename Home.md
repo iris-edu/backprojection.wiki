@@ -95,6 +95,9 @@ See the INSTALL.txt file or visit the Installation Wiki page (https://github.com
 
   ### low-resolution
 
+Use the low-resolution runs for testing. The grid spacing is multiplied by the **-f** value (5) and will result in lower resolution plots, but faster processing. Use the **-f** option to test your parameters before a production run.
+
+
       -m 7.8 (magnitude)
       -y 55.03 (latitude)
       -x -158.522 (longitude)
