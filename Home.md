@@ -49,10 +49,10 @@ back_projection_r2.py (v.2021.305):
  and can producing the individual plots and animations that are part of the PackProjection product: \
  http://ds.iris.edu/spud/backprojection
 
- The code can be configured via its parameter file "back_projection_param.py" or via the command line arguments. 
+ The code can be configured via its parameter file "back_projection_param.py" or via the command line arguments. \
 
- Currently parameters are optimized for use with four preconfigured virtual networks:
-		virtual network		name
+ Currently parameters are optimized for use with four preconfigured virtual networks:\
+		virtual network		name \
 		===============		===========
 		AU			Australia
 		EU			Europe
