@@ -5,9 +5,10 @@ This Python package contains the code behind the creation of BackProjection data
 
 ## PYTHON REQUIREMENTS:
 
-       This package has been tested under Python 3.8.12 on macOS 11.6, and Linux CentOS-7 (may work with older Python 3 versions)
+       This package has been tested under Python 3.8.12 on macOS 11.6, and Linux CentOS-7 
+       (may work with older Python 3 versions)
 
-       Additional required Python module(s) with the tested version:
+       Additional required Python packages:
              . basemap              (tested with version 1.2.2)
              . obspy                (tested with version 1.2.2)
              . ffmpeg               (tested with version 4.4.1)
@@ -16,10 +17,10 @@ This Python package contains the code behind the creation of BackProjection data
 ## INSTALLATION:
 
    ### UNPACK:
-            . "src" directory contains the main code.
-            . The parameter file is under the "param" directory.
-            . "lib" directory has the library Python files.
-            . "assets" directory contains the global trenches data file used for plotting.
+            . "src" directory contains the main code
+            . "param" directory contains the parameter file
+            . "lib" directory has the library Python files
+            . "assets" directory contains the global trenches data file used for plotting
 
  ### CONFIGURE:
 
