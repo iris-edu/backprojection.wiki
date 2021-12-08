@@ -25,7 +25,7 @@ This Python package contains the code behind the creation of BackProjection data
  ### CONFIGURE:
 
         With Python configured, you should be able to run the package examples without further modifications. However:
-        - if necessary, update the Python path on the first line of the src/aftershock_fdsn_maps.py
+        - if necessary, update the Python path on the first line of the src/back_projection_r2.py
         - if desired, configure the package by updating pthe aram/back_projection_param.py file
         - package will create the following directories as needed:
             data: output data files (station list and peak amplitude values)
