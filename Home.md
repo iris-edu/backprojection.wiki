@@ -83,7 +83,7 @@ _back_projection_r2.py_ (v.2021.305):
 				Otherwise, the closest factorable rate will be chosen. 
 	-f --factor		[default: 1] this parameter could be used for testing. The grid spacing is 
 				multiplied by this factor (-f 5 or -f 10 are reasonable choices) 
-				and as a result, the resolution is reduced, and computation take place faster.
+				and as a result, resolution is reduced, and computation takes place faster.
 				You could use this option to test your parameters before a production run.
 
     Examples:
